@@ -1,5 +1,6 @@
 import { Component } from "react";
-import Btn from "./CustomBtn";
+// import Btn from "./CustomBtn";
+import { Alert, Button} from "react-bootstrap";
 
 
 class Resultat extends Component {
@@ -19,10 +20,10 @@ class Resultat extends Component {
 
   render() {
 
-    const success = {
-      backgroundColor: "green",
-      color: "black"
-    }
+    // const success = {
+    //   backgroundColor: "blue",
+    //   color: "white"
+    // }
 
     // const danger = {
     //   backgroundColor: "red",
@@ -36,33 +37,40 @@ class Resultat extends Component {
 
 
 
-    const result  = this.state.winner ? `bravo ${this.state.name}` :  `Raté`;
+    const result  = this.state.winner ? `Bravo ${this.state.name}` :  `Raté`;
 
-    const classColor = this.state.winner ? "alert-success" : "alert-danger"
+    const classColor = this.state.winner ? "success" : "danger"
 
 
     return (
-    <div className="container">
-
-      <div className={`alert ${classColor}`} role="alert">
-      {result}
-      </div>
-      <button
-        className="btn btn-primary"
-        onClick={this.changeStatus}
+      <>
+        <Alert
+          variant={classColor}
+          className="text-center"
+          role="alert"
         >
-        Changer
-      </button>
+        {result}
+        </Alert>
 
-      <Btn
-        btnStyle={success}
-        handleClick={this.changeStatus}
-      >
-          Change Status
-      </Btn>
+        {/* <button
+          className="btn btn-primary"
+          onClick={this.changeStatus}
+          >
+          Changer
+        </button> */}
 
-      {/* Pour vérifier le fonctionnement sur le navigateur, aller sur l'onglet Components */}
-    </div>
+
+        <Button
+          variant="success"
+          onClick={this.changeStatus}
+          style={{display: "block", margin:"10px auto", padding:"15px 30px"}}
+        >
+            Change Status
+        </Button>
+
+
+        {/* Pour vérifier le fonctionnement sur le navigateur, aller sur l'onglet Components */}
+      </>
     )
 
 
